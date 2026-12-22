@@ -1,0 +1,76 @@
+/* Kite Wholesale Pricing — رنگ اصلی از تنظیمات در متغیر --kwp-accent قرار می‌گیرد. */
+form.cart .kwp-qty-label {
+	flex: 0 0 100%;
+	width: 100%;
+	font-weight: 700;
+	margin-bottom: 6px;
+}
+
+form.cart .kwp-qty-label small {
+	font-weight: 400;
+	opacity: .7;
+}
+
+form.cart .quantity:has(+ .kwp-live),
+form.cart .kwp-qty-label + .quantity {
+	border: 2px solid var(--kwp-accent, #2271b1);
+	border-radius: 10px;
+	background: #fff;
+}
+
+form.cart .kwp-qty-label + .quantity input.qty {
+	font-size: 18px;
+	font-weight: 700;
+	width: 100px;
+}
+
+.kwp-live {
+	flex: 0 0 100%;
+	width: 100%;
+	margin: 10px 0;
+	padding: 10px 12px;
+	border: 1px dashed var(--kwp-accent, #2271b1);
+	border-radius: 8px;
+	font-size: 14px;
+	line-height: 1.9;
+}
+
+.kwp-live p {
+	margin: 4px 0;
+}
+
+.kwp-live .kwp-rules {
+	opacity: .75;
+}
+
+.kwp-live .kwp-total b {
+	font-size: 20px;
+}
+
+.kwp-live .kwp-error {
+	color: #b3261e;
+}
+
+.kwp-live .kwp-set {
+	margin: 0 4px;
+}
+
+.kwp-live small {
+	display: block;
+}
+
+.kwp-unit {
+	font-size: .85em;
+	opacity: .8;
+}
+
+.kwp-base-note {
+	display: block;
+	font-size: .8em;
+	opacity: .7;
+}
+
+.kwp-price-soon {
+	color: var(--kwp-accent, #2271b1);
+	font-weight: 700;
+}
