@@ -1,7 +1,7 @@
 <?php
 /**
  * Plugin Name:          Kite Wholesale Pricing
- * Plugin URI:           https://github.com/salehpixel/kite-wholesale-pricing
+ * Plugin URI:           https://github.com/saleh-mousavi/kite-wholesale-pricing
  * Description:          قیمت‌گذاری پله‌ای بر اساس تعداد برای فروش عمده در ووکامرس: تعداد پایه، کمترین سفارش، گام تعداد، جمع تعداد واریشن‌ها و نمایش زنده‌ی قیمت.
  * Version:              1.0.0
  * Author:               Kite Digital
