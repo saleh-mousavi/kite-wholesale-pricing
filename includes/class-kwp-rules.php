@@ -198,6 +198,38 @@ final class KWP_Rules {
 		return (float) $last[1];
 	}
 
+	/** آیا قیمت حراج (وقتی محصول در حراج است) مبنای پله‌ها باشد؟ پیش‌فرض: بله. */
+	public static function use_sale_price() {
+		return (bool) apply_filters( 'kwp_use_sale_price', 'no' !== get_option( 'kwp_use_sale_price', 'yes' ) );
+	}
+
+	/**
+	 * قیمت مبنای پله‌ها: قیمت حراج اگر محصول همین حالا در حراج باشد، وگرنه قیمت عادی.
+	 *
+	 * عمداً از get_price() استفاده نمی‌شود، چون در سبد خرید set_price() آن را تغییر می‌دهد
+	 * و با هر بار محاسبه‌ی دوباره، افزایش قیمت روی هم انباشته می‌شد. همه‌ی مقادیر با context «edit»
+	 * خوانده می‌شوند تا فیلترهای قیمت افزونه‌های دیگر دو بار اعمال نشوند.
+	 *
+	 * @param WC_Product $product محصول یا واریشن.
+	 * @return float صفر یعنی قیمتی ثبت نشده است.
+	 */
+	public static function base_price( $product ) {
+		if ( ! $product instanceof WC_Product ) {
+			return 0.0;
+		}
+		$price = (float) $product->get_regular_price( 'edit' );
+		if ( self::use_sale_price() && $product->is_on_sale( 'edit' ) ) {
+			$sale = (float) $product->get_sale_price( 'edit' );
+			if ( $sale > 0 ) {
+				$price = $sale;
+			}
+		}
+		/**
+		 * تغییر قیمت مبنا از کد (مثلاً قیمت ویژه‌ی نقش کاربری).
+		 */
+		return max( 0.0, (float) apply_filters( 'kwp_base_price', $price, $product ) );
+	}
+
 	/** قیمت واحد پس از افزایش، گردشده به تعداد اعشار فروشگاه. */
 	public static function price( $regular, $pct ) {
 		return round( $regular * ( 1 + $pct / 100 ), wc_get_price_decimals() );

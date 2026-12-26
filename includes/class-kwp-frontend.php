@@ -82,7 +82,7 @@ final class KWP_Frontend {
 		$data['kwp_base']   = $base;
 		$data['kwp_floor']  = KWP_Rules::min_line_qty( $pid, $base );
 		$data['kwp_step']   = KWP_Rules::step( $pid, $base );
-		$data['kwp_regular'] = (float) $variation->get_regular_price();
+		$data['kwp_regular'] = KWP_Rules::base_price( $variation );
 		return $data;
 	}
 
@@ -108,7 +108,7 @@ final class KWP_Frontend {
 			'base'    => $base,
 			'floor'   => KWP_Rules::min_line_qty( $pid, $base ),
 			'step'    => KWP_Rules::step( $pid, $base ),
-			'regular' => $product->is_type( 'simple' ) ? (float) $product->get_regular_price() : 0,
+			'regular' => $product->is_type( 'simple' ) ? KWP_Rules::base_price( $product ) : 0,
 			'grouped' => KWP_Rules::is_grouped( $pid ),
 		);
 		/* داده در ویژگی data و با escape؛ بدون اسکریپت درون‌خطی. */

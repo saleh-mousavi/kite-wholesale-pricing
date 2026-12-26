@@ -52,7 +52,7 @@ final class KWP_Cart {
 	}
 
 	/**
-	 * قیمت هر ردیف را از «قیمت عادی» محصول و پله‌ی تعداد حساب می‌کند.
+	 * قیمت هر ردیف را از قیمت مبنای محصول (حراج یا عادی؛ KWP_Rules::base_price) و پله‌ی تعداد حساب می‌کند.
 	 * تعداد کمتر از کمترین سفارش هرگز ارزان‌تر از گران‌ترین پله‌ی مجاز نمی‌شود.
 	 *
 	 * @param WC_Cart $cart سبد.
@@ -68,7 +68,7 @@ final class KWP_Cart {
 			if ( $base <= 0 ) {
 				continue;
 			}
-			$regular = (float) $item['data']->get_regular_price();
+			$regular = KWP_Rules::base_price( $item['data'] );
 			if ( $regular <= 0 ) {
 				continue;
 			}

@@ -56,6 +56,13 @@ final class KWP_Settings {
 				'desc'              => __( '0.5 یعنی کمترین سفارش نصف تعداد پایه است.', 'kite-wholesale-pricing' ),
 			),
 			array(
+				'title'   => __( 'قیمت حراج', 'kite-wholesale-pricing' ),
+				'id'      => 'kwp_use_sale_price',
+				'type'    => 'checkbox',
+				'default' => 'yes',
+				'desc'    => __( 'وقتی محصول در حراج است، پله‌ها از قیمت حراج حساب شوند. اگر خاموش باشد، همیشه قیمت عادی مبناست و حراج در سبد خرید اثری ندارد.', 'kite-wholesale-pricing' ),
+			),
+			array(
 				'title'   => __( 'واحد پیش‌فرض', 'kite-wholesale-pricing' ),
 				'id'      => 'kwp_default_unit',
 				'type'    => 'text',
